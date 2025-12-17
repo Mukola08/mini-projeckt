@@ -23,8 +23,7 @@ async function getImages() {
     const date = await respons.json();
     return date.hits;
   } catch (error) {
-    console.log(error);
-    return [];
+    console.log(error); 
   }
 }
 
@@ -68,24 +67,32 @@ async function showImages(img) {
   }
 }
 
-async function  loadImages() {
+async function loadImages(isItem) {
+  try {
+    if (isItem) {
+      listEl.innerHTML = ""
+      page = 1
+    }
     const images = await getImages();
-    await showImages(images);
+    console.log(images);
+    showImages(images);
+    if (images.length === PER_PAGE) {
+      page += 1
+      btnEl.style.display = "flex"
+    }
+  } catch (error) {
+    console.log(error);
+  }
 }
 
-loadImages()
+formEl.addEventListener("submit", async (evt) => {
+  evt.preventDefault();
+  const text = evt.currentTarget.elements.query.value.trim();
+  sourchText = text;
+  await loadImages(true);
+});
 
-formEl.addEventListener("submit", (ivt) => {
-    ivt.preventDefault();
-    console.log(ivt);
-    
+btnEl.addEventListener("click", async () => {
+  page += 1
+  await loadImages(false)
 })
-
-
-
-// webformatURL - посилання на маленьке зображення для списку карток
-// largeImageURL - посилання на велике зображення (дивись пункт 'додатково')
-// likes - кількість лайків
-// views - кількість переглядів
-// comments - кількість коментарів
-// downloads - кількість завантажень

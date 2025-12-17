@@ -58,7 +58,7 @@ p {
     padding: 12px 22px;
     border-radius: 12px;
     margin: 0 auto;
-    display: block;
+    display: none;
     background-color: rgba(18, 18, 16, 0.256);
     border: none;
     margin-top: 25px;
